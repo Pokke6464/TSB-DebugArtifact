@@ -1,0 +1,26 @@
+#> asset:artifact/8805.super_book_of_all-seeing/trigger/3.main
+#
+# 神器のメイン処理部
+#
+# @within function asset:artifact/8805.super_book_of_all-seeing/trigger/2.check_condition
+
+# 基本的な使用時の処理(MP消費や使用回数の処理など)を行う auto/feet/legs/chest/head/mainhand/offhandを記載してね
+    function asset:artifact/common/use/auto
+
+# ここから先は神器側の効果の処理を書く
+# VFX
+    playsound minecraft:item.book.page_turn player @s ~ ~ ~ 2 1
+    playsound minecraft:item.book.page_turn player @s ~ ~ ~ 2 0.7
+    playsound minecraft:entity.ender_eye.death player @a ~ ~ ~ 2 1
+
+# 対象のデータ表示処理
+    execute unless entity @s[x_rotation=75..90] as @e[type=#lib:living,type=!player,tag=!Trader,tag=8805.Target,distance=..51,limit=1] run function asset:artifact/8805.super_book_of_all-seeing/trigger/see_enemy/
+    execute unless entity @s[x_rotation=75..90] as @a[tag=8805.Target,distance=..55,limit=1] run function asset:artifact/8805.super_book_of_all-seeing/trigger/see_player/
+    execute unless entity @s[x_rotation=75..90] as @e[type=!player,tag=!Enemy,tag=8805.Target,distance=..51,limit=1] unless entity @s[tag=!Spawner,tag=!Trader,tag=!ContainerMarker,tag=!CursedArtifact,tag=!Teleporter] run function asset:artifact/8805.super_book_of_all-seeing/trigger/see_world_asset/
+
+# 自身のステータス表示処理
+    execute if entity @s[x_rotation=75..90] run function asset:artifact/8805.super_book_of_all-seeing/trigger/see_player/
+
+# リセット
+    tag @e[tag=8805.Target,distance=..51] remove 8805.Target
+    data remove storage asset:temp 8805

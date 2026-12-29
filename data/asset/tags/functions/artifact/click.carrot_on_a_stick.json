@@ -1,6 +1,7 @@
 {
     "values": [
         "asset:artifact/8800.debug_artifact_alpha/trigger/1.trigger",
-        "asset:artifact/8801.debug_artifact_beta/use/1.trigger"
+        "asset:artifact/8801.debug_artifact_beta/use/1.trigger",
+        "asset:artifact/8805.super_book_of_all-seeing/trigger/1.trigger"
     ]
 }
