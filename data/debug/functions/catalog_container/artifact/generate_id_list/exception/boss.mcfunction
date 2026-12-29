@@ -23,10 +23,10 @@
     data modify storage debug:catalog_container Artifact.IDList append value 1112
 # 罪深き鎌
     data modify storage debug:catalog_container Artifact.IDList append value 1209
-# 罪を裁く黒骨
-    data modify storage debug:catalog_container Artifact.IDList append value 1029
 # 斬首斧
     data modify storage debug:catalog_container Artifact.IDList append value 1028
+# 罪を裁く黒骨
+    data modify storage debug:catalog_container Artifact.IDList append value 1029
 # 火炎放射器
     data modify storage debug:catalog_container Artifact.IDList append value 1120
 # インフェルノラッシュ
